@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 7 · Can text build the network? · The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-week="7">
+  <header class="site"><div class="inner">
+    <a class="brand" href="../index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="week1.html">Week 1</a>
+      <a href="week2.html">Week 2</a>
+      <a href="week3.html">Week 3</a>
+      <a href="week4.html">Week 4</a>
+      <a href="week5.html">Week 5</a>
+      <a href="week6.html">Week 6</a>
+      <a href="week7.html" aria-current="page">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <p class="kicker">Week 7 · Go nuts</p>
+    <h1>Can text build the network?</h1>
+    <p class="lede">If you threw away every hyperlink and only kept the words, could you rebuild who connects to whom?
+      Mostly. But superhero names are a minefield.</p>
+
+    <h2>What we asked</h2>
+    <p>Build a network from text alone: an arrow A&nbsp;→&nbsp;B whenever B's name appears on A's page. How close does it
+      get to the real Wikipedia links? And what are the connections that only one of the two networks has?</p>
+
+    <h2>What we measured</h2>
+    <p>For each of the 303 characters we used its page title without the bracket tag ("Storm (Marvel Comics)" becomes
+      "Storm") and searched for it as a whole, case-sensitive phrase on every other page. Then we compared these
+      mention-arrows with the 1,784 real link-arrows.</p>
+
+    <figure class="wide">
+      <img src="../figures/week7_text_vs_links.png"
+           alt="Horizontal bar chart. 1,543 connections are both linked and named. 241 are linked but the name never appears in the text. 568 are named but not linked because the name is shared by two or three pages. 702 are named but not linked for other reasons: name traps, titles, or mentions Wikipedia didn't link.">
+      <figcaption><strong>Text network vs link network.</strong> Blue: connections both agree on. Orange: real links
+        that text misses. Green: connections that only the text network has, some of them traps, some real
+        mentions that just weren't linked.</figcaption>
+    </figure>
+
+    <div class="widget" id="w7">
+      <p class="wtitle">Spot the name traps</p>
+      <p class="try"><b>Guess first:</b> how many of the names on Human Torch's page point to the right person? Pick any page to
+        see every name our matcher found, with the sentence it came from.</p>
+      <div class="controls">
+        <input list="w7-names" placeholder="Pick a page…" aria-label="Pick a page"><datalist id="w7-names"></datalist>
+        <button class="btn" data-pick="Human Torch" type="button">Human Torch</button>
+        <button class="btn" data-pick="Phoenix (Guardians of the Galaxy)" type="button">Phoenix Force</button>
+        <button class="btn" data-pick="War Machine" type="button">War Machine</button>
+        <div class="pills filter"><button data-v="all" class="on">all</button><button data-v="text">text only</button><button data-v="link">links only</button><button data-v="both">both</button></div>
+      </div>
+      <p class="note pick-info"></p>
+      <ul class="list" style="max-height:460px;overflow:auto"></ul>
+    </div>
+
+    <h2>What only the text finds: name traps</h2>
+    <table>
+      <thead><tr><th>Page</th><th>Text says</th><th>Matched to</th><th>But really…</th></tr></thead>
+      <tbody>
+        <tr><td>Human Torch</td><td>"Johnny <strong>Storm</strong>"</td><td>Storm (X-Men)</td><td>It's his surname.</td></tr>
+        <tr><td>Phoenix Force, Jean Grey</td><td>"the Phoenix <strong>Force</strong>" (106 times on the Phoenix Force page)</td><td>Force, a minor character</td><td>A cosmic entity, not a person.</td></tr>
+        <tr><td>Red Guardian</td><td>"Red <strong>Guardian</strong>"</td><td>Guardian (Alpha Flight)</td><td>A name inside a name.</td></tr>
+        <tr><td>War Machine</td><td>"<strong>Iron Man</strong>" (67 times)</td><td>Iron Man (Ultimate version)</td><td>The main Iron Man isn't in the dataset. Only his Ultimate version is.</td></tr>
+        <tr><td>3 Ghost Riders, 3 Spider-Women</td><td>"<strong>Spider-Woman</strong>"</td><td>all of them</td><td>Ten names belong to 2–3 pages each: 568 false arrows.</td></tr>
+      </tbody>
+    </table>
+    <p>Not every text-only arrow is a mistake, though. Human Torch's page mentions the film <em>Deadpool &amp; Wolverine</em>:
+      a real mention of Deadpool, just not one Wikipedia linked. Wikipedia usually links a name only once, and often not
+      inside titles. So the text network is part traps, part honest mentions. You have to read the sentence to know which
+      (the widget above shows it for every match).</p>
+
+    <h2>What only the links find</h2>
+    <p>241 real links never show up by name. In <strong>138</strong> of them, no word of the target's name appears
+      anywhere in the text. Example: the Ultimate Iron Man page links to War Machine, but its text never says "War Machine"
+      or "Rhodes". Those links live in infoboxes and tables, which the text files leave out. In the rest, the character
+      goes by another name: Morbius's page says "Brother Voodoo" but links to the page called "Jericho Drumm".</p>
+
+    <div class="callout">
+      <strong>What surprised us.</strong> Text and links make <em>different</em> mistakes. Text sees connections the
+      links don't (Thor-less and Iron Man-less Marvel still talks about them constantly), and links hide in places the
+      text doesn't reach. Over seven weeks we kept bumping into the same thing: the network is only as good as its
+      names.
+    </div>
+
+    <h2>What we checked in the text</h2>
+    <p>For every trap above, we pulled the sentence where the name was matched. For example, Human Torch: "The Human
+      Torch (Jonathan Lowell Spencer "Johnny" Storm) is a superhero…". Jean Grey: "the physical manifestation of the
+      cosmic entity known as the Phoenix Force". We also counted name words on the 241 link-only pages, which is
+      where the 138 comes from.</p>
+
+    <h2>One limitation</h2>
+    <p>We only searched for each page's title. Most characters have several names: a hero name, a real name and
+      old code names. Adding those would catch more real links, but also open more traps. "Power Man" is both Luke Cage
+      and Victor Alvarez.</p>
+  </main>
+
+  <footer>Code: <code>code/week7.py</code>. Data: the course's week 1 links and week 5 page texts.</footer>
+  <script src="../assets/js/kit.js"></script>
+  <script src="../assets/data/graph.js"></script>
+  <script src="../assets/data/w7.js"></script>
+  <script src="../assets/js/w7.js"></script>
+  <script src="../assets/js/heroes.js"></script>
+</body>
+</html>

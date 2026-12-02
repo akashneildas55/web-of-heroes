@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 2 · Can we grow our own Marvel? · The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-week="2">
+  <header class="site"><div class="inner">
+    <a class="brand" href="../index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="week1.html">Week 1</a>
+      <a href="week2.html" aria-current="page">Week 2</a>
+      <a href="week3.html">Week 3</a>
+      <a href="week4.html">Week 4</a>
+      <a href="week5.html">Week 5</a>
+      <a href="week6.html">Week 6</a>
+      <a href="week7.html">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <p class="kicker">Week 2 · Go nuts</p>
+    <h1>Can we grow our own Marvel?</h1>
+    <p class="lede">A "rich get richer" model gets the superstars right and everyone else wrong.</p>
+
+    <h2>What we asked</h2>
+    <p>If you grow a network where new characters prefer to link to already-popular ones
+      (preferential attachment, the Barabási–Albert model), does it look like the real Marvel network?
+      And does it beat a network where links are thrown down completely at random?</p>
+
+    <h2>What we did</h2>
+    <ul>
+      <li>We treated a link in either direction as one connection: 1,434 connections among 303 characters,
+        9.5 per character on average.</li>
+      <li>We grew 200 preferential-attachment networks to 303 nodes with <strong>m&nbsp;=&nbsp;5</strong>
+        (each new node brings 5 links, so about 1,490 connections, close to the real 1,434).</li>
+      <li>We also made 200 random networks with exactly 1,434 connections.</li>
+      <li>We compared them with a CCDF: for each degree <em>k</em>, the share of characters with at least
+        <em>k</em> connections, on log-log axes.</li>
+    </ul>
+
+    <figure class="wide">
+      <img src="../figures/week2_ccdf.png"
+           alt="CCDF on log-log axes. Real Marvel dots fall slowly from 1 to Spider-Man at 106. The random network curve drops off a cliff near 15. The preferential attachment curve is flat until 5, then follows the real dots fairly well, but stops before 100.">
+      <figcaption><strong>Real network vs two grown ones.</strong> Lines are the middle of 200 runs; shaded
+        bands hold 95% of runs. The random network (green) has no one above about 19. Preferential
+        attachment (orange) follows the real tail, but starts too high and ends too early.</figcaption>
+    </figure>
+
+    <div class="widget" id="w2">
+      <p class="wtitle">Grow your own Marvel</p>
+      <p class="try"><b>Guess first:</b> will a grown network ever get a hub as big as Spider-Man (106)? Press <b>Grow</b> and
+        watch the <span style="color:#f47230">●</span> grown network's curve build up next to the <span style="color:#257de0">●</span> real one. Then switch to <b>uniform</b>
+        (no "rich get richer") and grow again.</p>
+      <div class="controls">
+        <button class="btn primary play" type="button">▶ Grow</button>
+        <button class="btn step" type="button">+10</button>
+        <button class="btn reset" type="button">Reset</button>
+        <label>m = <span class="mval">5</span></label><input class="mslider" type="range" min="1" max="8" step="1" value="5" aria-label="m">
+        <label>speed</label><input class="speed" type="range" min="1" max="12" step="1" value="4" aria-label="speed">
+        <div class="pills mode"><button data-v="pa" class="on">preferential</button><button data-v="uni">uniform</button></div>
+      </div>
+      <div class="stage"></div>
+      <div class="legend"><span><i style="background:#257de0"></i>Real Marvel</span><span><i style="background:#f47230"></i>Grown network</span></div>
+      <div class="stats">
+        <div class="stat"><div class="v" data-s="n">0</div><div class="k">characters grown (goal 303)</div></div>
+        <div class="stat"><div class="v" data-s="hub">0</div><div class="k">biggest hub (real: 106)</div></div>
+        <div class="stat"><div class="v" data-s="low">0</div><div class="k">with fewer than <span class="mtext">5</span> links (real: <span data-s="lowreal"></span>)</div></div>
+        <div class="stat"><div class="v" data-s="edges">0</div><div class="k">links (real: 1,434)</div></div>
+      </div>
+      <p class="note">Every run is a new random network, so grow it a few times. With uniform attachment the long tail vanishes:
+        rich-get-richer is what makes the hubs.</p>
+    </div>
+
+    <h2>What the model gets right</h2>
+    <p><strong>Hubs.</strong> A random network can't make a superstar: its biggest character usually has
+      about 19 connections. Preferential attachment makes hubs of 50–90, and its middle section runs
+      almost on top of the real dots. "Popular characters get more popular" is enough to explain why
+      Marvel has hubs at all.</p>
+
+    <h2>The most glaring thing it gets wrong</h2>
+    <div class="callout">
+      <strong>The bottom of the curve.</strong> In the model, every character arrives with 5 links, so
+      nobody ever has fewer than 5. In the real network, <strong>117 characters (39%) have fewer than 5</strong>,
+      17 have none at all, and 9 sit on their own island (week 1). The model also always makes one connected
+      piece. Real Marvel has forgotten side characters; the model has none.
+    </div>
+    <p>Two smaller misses: Spider-Man (106) is bigger than any hub in 95% of our model runs (52–86), and
+      the real network has more than twice as many triangles (transitivity 0.18 vs 0.07). Heroes who team up
+      link to each other; the model doesn't know about teams.</p>
+
+    <h2>What we can't conclude</h2>
+    <ul>
+      <li><strong>That it's a power law.</strong> A rough fit on the tail (k&nbsp;≥&nbsp;10) gives an exponent of
+        about 2.6 (the model predicts 3). But that's 99 characters over two powers of ten. Many other curves
+        would fit just as well.</li>
+      <li><strong>That preferential attachment caused it.</strong> A similar curve can come from different
+        processes. And these are Wikipedia links, written decades after the comics, not a record of how
+        Marvel grew.</li>
+    </ul>
+
+    <h2>Bonus: shuffle test</h2>
+    <p>We rewired the real links 30 times, keeping every character's in- and out-degree the same. Then we
+      checked which numbers survive.</p>
+    <table>
+      <thead><tr><th>Number</th><th class="num">Real</th><th class="num">After shuffle</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Reciprocity (A→B and B→A)</td><td class="num">0.39</td><td class="num">0.05–0.08</td><td>Dies: not explained by degrees</td></tr>
+        <tr><td>Transitivity (triangles)</td><td class="num">0.18</td><td class="num">0.13–0.14</td><td>Partly explained by degrees</td></tr>
+      </tbody>
+    </table>
+    <p>Linking back is real. Hulk and his enemy Abomination link to each other. So do Black Panther and
+      Storm (married), and Cyclops and his son Cable. Rivals, partners and family name each other.
+      Shuffling breaks that.</p>
+
+    <h2>What surprised us</h2>
+    <p>The friendship paradox is strong here. <strong>250 of the 286 connected characters (87%)</strong>
+      have connections that are, on average, more connected than they are. That's what a network with a
+      few giant hubs does: almost everyone is "friends" with Spider-Man, Hulk or Wolverine.</p>
+  </main>
+
+  <footer>Code: <code>code/week2.py</code>. Data: the course's frozen week 1 snapshot.</footer>
+  <script src="../assets/vendor/d3.v7.min.js"></script>
+  <script src="../assets/js/kit.js"></script>
+  <script src="../assets/data/graph.js"></script>
+  <script src="../assets/data/w2.js"></script>
+  <script src="../assets/js/w2.js"></script>
+  <script src="../assets/js/heroes.js"></script>
+</body>
+</html>

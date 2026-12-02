@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 · Who links to whom? · The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-week="1">
+  <header class="site"><div class="inner">
+    <a class="brand" href="../index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="week1.html" aria-current="page">Week 1</a>
+      <a href="week2.html">Week 2</a>
+      <a href="week3.html">Week 3</a>
+      <a href="week4.html">Week 4</a>
+      <a href="week5.html">Week 5</a>
+      <a href="week6.html">Week 6</a>
+      <a href="week7.html">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <p class="kicker">Week 1 · Go nuts</p>
+    <h1>Who links to whom?</h1>
+    <p class="lede">Being famous and being chatty are two different things.</p>
+
+    <h2>What we asked</h2>
+    <p>Who gets linked to the most, and who links out the most? Are they the same characters?
+      And who is left out of the network entirely?</p>
+
+    <h2>What we did</h2>
+    <p>We loaded the course snapshot: 303 characters and 1,784 links. We counted, for every character,
+      how many pages link <em>to</em> it (in-degree) and how many pages it links <em>to</em>
+      (out-degree). Then we drew the whole network and looked at the pieces that are not connected
+      to the big main cluster.</p>
+
+    <figure class="wide">
+      <img src="../figures/week1_network.png"
+           alt="Network drawing. A large blue cluster of 277 characters with Spider-Man as the biggest dot. To the right, an orange group of 9 characters linked only to each other, and 17 green dots with no links.">
+      <figcaption><strong>The Marvel link network.</strong> Blue: the giant component (277 characters),
+        dot size = links in. Orange: 9 characters who only link to each other. Green: 17 characters
+        with no links at all.</figcaption>
+    </figure>
+
+    <div class="widget" id="w1">
+      <p class="wtitle">Explore it yourself</p>
+      <p class="try"><b>Guess first:</b> who do you think links <em>to</em> Spider-Man? Hover a dot to see its name. Click one to
+        light up <span style="color:#257de0">●</span> who links to it and <span style="color:#f47230">●</span> who it links to.</p>
+      <div class="controls">
+        <input list="w1-names" placeholder="Find a character…" aria-label="Find a character"><datalist id="w1-names"></datalist>
+        <button class="btn clear" type="button">Clear</button>
+        <label>Dot size:</label>
+        <div class="pills size-by"><button data-v="in" class="on">linked to (fame)</button><button data-v="out">links out (chatty)</button></div>
+      </div>
+      <div class="stage"></div>
+      <p class="note pick-info"></p>
+      <p class="note">Try this: switch dot size to "links out" and watch Spider-Man shrink. Then click Baymax, one of the
+        <span style="color:#00b894">●</span> green loners on the right.</p>
+    </div>
+
+    <h2>Famous vs chatty</h2>
+    <table>
+      <thead><tr><th>Most linked <em>to</em></th><th class="num">in</th><th>Links out the most</th><th class="num">out</th></tr></thead>
+      <tbody>
+        <tr><td>Spider-Man</td><td class="num">106</td><td>Betsy Braddock (Psylocke)</td><td class="num">28</td></tr>
+        <tr><td>Hulk</td><td class="num">64</td><td>Cloak and Dagger</td><td class="num">24</td></tr>
+        <tr><td>Wolverine</td><td class="num">60</td><td>Adam Warlock</td><td class="num">22</td></tr>
+        <tr><td>Doctor Strange</td><td class="num">50</td><td>Venom</td><td class="num">21</td></tr>
+        <tr><td>Deadpool</td><td class="num">33</td><td>She-Hulk</td><td class="num">20</td></tr>
+      </tbody>
+    </table>
+    <p>The two lists barely overlap. <strong>In-degree is fame:</strong> it is decided by
+      <em>other</em> pages, and everyone mentions Spider-Man. <strong>Out-degree is how busy your
+      own page is:</strong> it is decided by whoever wrote that one article. Characters with long,
+      tangled histories (team changes, body swaps, crossovers) name lots of other characters.
+      Spider-Man's own page links to only 9 of the others.</p>
+
+    <figure>
+      <img src="../figures/week1_degrees.png"
+           alt="Two charts of degree distributions. Left, linear axes: most characters have under 10 links. Right, log-log axes: in-degree stretches to 106, out-degree stops at 28.">
+      <figcaption><strong>Degree distributions.</strong> Left: on normal axes almost every character
+        is squashed near zero. Right: on log-log axes you can see the in-degree tail reach 106,
+        while out-degree stops at 28.</figcaption>
+    </figure>
+    <p>Why the difference? There's no limit on how many pages can link to you, but one article
+      can only mention so many people before it gets unreadable. So in-degree can grow a long tail
+      and out-degree can't.</p>
+
+    <h2>The islands</h2>
+    <p><strong>The Morituri island (orange).</strong> Nine characters link only to each other:
+      Radian, Vyking, Toxyn, Backhand, Shear, Blackthorn, Snapdragon, Scaredycat and Scatterbrain.
+      They are all from <em>Strikeforce: Morituri</em>, a 1980s series that had its own separate
+      team and story. It's a small world of its own, cut off from the rest of Marvel.</p>
+    <p><strong>The 17 loners (green).</strong> No links in or out. Several come from the edges of
+      Marvel: Super Rabbit (a 1940s Timely Comics talking animal), Miracleman (a British hero first
+      published by another company), Solarman (started at Pendulum Press) and Illuminator (made
+      with a Christian publisher). Their pages talk about publishers and creators, not other heroes.</p>
+
+    <div class="callout">
+      <strong>What surprised us.</strong> Baymax and Yo-Yo Rodriguez are loners. Both are well known
+      from films and TV, so we expected links. Our guess: their pages link to <em>team</em> pages
+      (Big Hero 6, S.H.I.E.L.D.) and those aren't character pages, so they're not in the dataset.
+      Fame on screen doesn't mean links on Wikipedia.
+    </div>
+
+    <h2>Numbers at a glance</h2>
+    <ul>
+      <li>303 characters, 1,784 links, average 5.9 links in (and out) per character.</li>
+      <li>277 characters (91%) are in one giant connected cluster.</li>
+      <li>58 characters are never linked to; 20 never link out.</li>
+      <li>In- and out-degree go together only loosely (correlation 0.5).</li>
+    </ul>
+  </main>
+
+  <footer>Code: <code>code/week1.py</code>. Data: the course's frozen week 1 snapshot.</footer>
+  <script src="../assets/js/kit.js"></script>
+  <script src="../assets/data/graph.js"></script>
+  <script src="../assets/js/w1.js"></script>
+  <script src="../assets/js/heroes.js"></script>
+</body>
+</html>

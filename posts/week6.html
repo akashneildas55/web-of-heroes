@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 6 · Read alike, live apart · The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-week="6">
+  <header class="site"><div class="inner">
+    <a class="brand" href="../index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="week1.html">Week 1</a>
+      <a href="week2.html">Week 2</a>
+      <a href="week3.html">Week 3</a>
+      <a href="week4.html">Week 4</a>
+      <a href="week5.html">Week 5</a>
+      <a href="week6.html" aria-current="page">Week 6</a>
+      <a href="week7.html">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <p class="kicker">Week 6 · Go nuts</p>
+    <h1>Read alike, live apart</h1>
+    <p class="lede">Which characters have near-identical pages but sit far apart in the link network?
+      The answer turned up teams and gods that are missing from the data.</p>
+
+    <h2>What we asked</h2>
+    <p>Pages that link to each other should talk about the same things. So when two pages read alike but are
+      three or more clicks apart, something interesting is going on. What?</p>
+
+    <h2>Representation we chose</h2>
+    <p><strong>TF-IDF with cosine similarity.</strong> Each page becomes a list of word weights: words common on
+      that page but rare across Marvel get high weight. Two pages are "close" when their high-weight words overlap.
+      We dropped English stop words and words used on more than half the pages. Network distance is the shortest
+      number of clicks between two pages, in either direction, within the giant component (277 characters, 38,226 pairs).</p>
+
+    <figure class="wide">
+      <img src="../figures/week6_lookalikes.png"
+           alt="Dot plot of text similarity against clicks apart, 1 to 6. The average similarity falls from 0.15 at 1 click to 0.02 at 6 clicks. Four orange dots at 3 clicks stand far above the rest: Blue Eagle and Moonglow, Balder the Brave and Beta Ray Bill, Jean Grey and Mockingbird, Scarlet Witch and Shatterstar.">
+      <figcaption><strong>Text similarity by network distance.</strong> Each dot is a pair of characters (we show at
+        most 2,500 random pairs per column so it stays readable); black lines are the averages. Orange: the
+        most similar pairs that are three or more clicks apart.</figcaption>
+    </figure>
+    <p>The general rule holds: linked pages are about three times more similar (0.15) than pages three clicks apart
+      (0.05). Then we read the pages behind the exceptions.</p>
+
+    <h2>What the lookalikes turned out to be</h2>
+    <table>
+      <thead><tr><th>Pair</th><th class="num">Similarity</th><th>Shared top words</th><th>What's really going on</th></tr></thead>
+      <tbody>
+        <tr><td>Blue Eagle ↔ Moonglow</td><td class="num">0.29</td><td>squadron, supreme, overmind</td><td><strong>Hidden team.</strong> Both are in the Squadron Supreme (so is Hyperion, another lookalike). There's no team page in the data, and their own pages don't link to each other.</td></tr>
+        <tr><td>Balder ↔ Beta Ray Bill</td><td class="num">0.24</td><td>asgard, odin, thor</td><td><strong>Missing god.</strong> Both stories revolve around Thor, but Thor isn't in the dataset at all (only Thor Girl is). Without him, his circle drifts apart.</td></tr>
+        <tr><td>Storm ↔ War Machine</td><td class="num">0.19</td><td>african, americans, culture</td><td><strong>Shared theme.</strong> Both pages discuss their place among the first Black superheroes in mainstream comics.</td></tr>
+        <tr><td>Luke Cage ↔ Quicksilver</td><td class="num">0.18</td><td>doi, criticism, chronic</td><td><strong>False twins.</strong> "Chronic" is a brain injury on one page and a bad temper on the other. The rest is citation words.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="widget" id="w6">
+      <p class="wtitle">Find the twins</p>
+      <p class="try"><b>Guess first:</b> are a hero's text twins the same as its network neighbours? Pick a hero and compare.
+        <span class="tag far">far!</span> marks twins 3 or more clicks away.</p>
+      <div class="controls">
+        <input list="w6-names" placeholder="Pick a character…" aria-label="Pick a character"><datalist id="w6-names"></datalist>
+        <button class="btn" data-pick="Moonglow" type="button">Moonglow</button>
+        <button class="btn" data-pick="Balder the Brave" type="button">Balder</button>
+        <button class="btn" data-pick="Storm (Marvel Comics)" type="button">Storm</button>
+        <button class="btn" data-pick="Luke Cage" type="button">Luke Cage</button>
+      </div>
+      <p class="note pick-info"></p>
+      <div class="cols">
+        <div><h3>Text twins (TF-IDF)</h3><ul class="list twins"></ul></div>
+        <div><h3>Network neighbours</h3><ul class="list nbrs"></ul></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>What surprised us.</strong> The text found holes in the network. The dataset is Wikipedia's
+      <em>superheroes</em> category, and Thor isn't in it, nor are team pages like the Squadron Supreme. The words
+      still remember those connections, even though the links can't show them.
+    </div>
+
+    <h2>What we checked in the text</h2>
+    <p>For each pair we pulled the sentences around the shared words. For example, Moonglow: "She was a member of a
+      team of superheroes, Squadron Supreme." War Machine: "The character is among the earliest African American
+      superheroes in mainstream comics." Storm: "the first Black leader of a Marvel superhero team". Luke Cage: "diagnosed with chronic traumatic encephalopathy". Quicksilver:
+      "Pietro's chronic irritability". That last pair is how we know it's a false match.</p>
+
+    <h2>One limitation</h2>
+    <p>TF-IDF counts words, not meaning. It can't tell "chronic" the injury from "chronic" the mood, and it rewards
+      shared writers' names and citation words (Busiek, doi, ISBN). Some far pairs are only twins on paper.</p>
+  </main>
+
+  <footer>Code: <code>code/week6.py</code>. Data: the course's week 5 page texts.</footer>
+  <script src="../assets/js/kit.js"></script>
+  <script src="../assets/data/graph.js"></script>
+  <script src="../assets/data/w6.js"></script>
+  <script src="../assets/js/w6.js"></script>
+  <script src="../assets/js/heroes.js"></script>
+</body>
+</html>

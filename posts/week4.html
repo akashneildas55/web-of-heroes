@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 4 · Does Marvel split into teams? · The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-week="4">
+  <header class="site"><div class="inner">
+    <a class="brand" href="../index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="week1.html">Week 1</a>
+      <a href="week2.html">Week 2</a>
+      <a href="week3.html">Week 3</a>
+      <a href="week4.html" aria-current="page">Week 4</a>
+      <a href="week5.html">Week 5</a>
+      <a href="week6.html">Week 6</a>
+      <a href="week7.html">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <p class="kicker">Week 4 · Go nuts</p>
+    <h1>Does Marvel split into teams?</h1>
+    <p class="lede">An algorithm that knows nothing about comics found the X-Men, the cosmic crowd and the
+      supernatural corner, but only once we told it how <em>often</em> pages link.</p>
+
+    <h2>What we asked</h2>
+    <p>If we let a community-detection algorithm loose on the Marvel links, does it find groups a fan would
+      recognise? And does it matter whether we count a link once, or count <em>how many times</em> a page links
+      to another (the week 4 weighted network)? We stayed with Marvel this week, which the course allows, to keep
+      our story going.</p>
+
+    <h2>What we did</h2>
+    <ul>
+      <li>Took the giant component: 277 characters, 1,421 connections (links in both directions added together).</li>
+      <li>Ran Louvain 20 times with weights and 20 times without, and kept the best split of each.</li>
+      <li>Compared the two splits with NMI (1 = identical, 0 = unrelated).</li>
+      <li>Shuffled the network 10 times (same degrees) to see how much "community" you get by chance.</li>
+      <li>Named each community ourselves after reading its members.</li>
+    </ul>
+
+    <figure class="wide">
+      <img src="../figures/week4_communities.png"
+           alt="Eight colored clusters arranged in a circle, each labelled: X-Men, Hulk's world, Spider family, Avengers and Invaders, Cosmic, Supernatural, Street level, Spies and machines. Grey lines between clusters, colored lines inside them.">
+      <figcaption><strong>The eight communities in the weighted network.</strong> Each cluster is pulled to its own
+        spot; colored lines are links inside a community, grey lines go between communities. Names are ours; the three
+        characters under each name are its biggest hubs.</figcaption>
+    </figure>
+
+    <div class="widget" id="w4">
+      <p class="wtitle">Watch them change team</p>
+      <p class="try"><b>Guess first:</b> which team does Hercules belong to? Flip between counting each link once and counting
+        <b>how often</b> pages link (weights). Hover a dot to see its team both ways.</p>
+      <div class="controls">
+        <div class="pills mode"><button data-v="w" class="on">with weights</button><button data-v="u">links counted once</button></div>
+        <label><input type="checkbox" class="movers"> only show the <span data-s="movers"></span> who change team</label>
+      </div>
+      <div class="stage"></div>
+      <div class="legend"></div>
+      <p class="note">Team names are ours. Each unweighted group takes the name of the weighted team it overlaps most.</p>
+    </div>
+
+    <h2>What we found</h2>
+    <table>
+      <thead><tr><th></th><th class="num">Unweighted</th><th class="num">Weighted</th></tr></thead>
+      <tbody>
+        <tr><td>Communities</td><td class="num">7</td><td class="num">8</td></tr>
+        <tr><td>Modularity (higher = cleaner split)</td><td class="num">0.39</td><td class="num">0.51</td></tr>
+        <tr><td>Same answer on a re-run? (NMI between seeds)</td><td class="num">0.75</td><td class="num">0.92</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>The teams are real.</strong> Shuffled networks only reach a modularity of about 0.25, well below
+        the real 0.39.</li>
+      <li><strong>Weights make the teams sharper and more stable.</strong> Repeated links are a strong signal: when
+        a page mentions someone again and again, they really belong together.</li>
+      <li><strong>The two splits agree only partly (NMI 0.64).</strong> 77 characters change team when weights are
+        added.</li>
+    </ul>
+
+    <h2>Who moves, and why</h2>
+    <p><strong>Hercules</strong> sits with the cosmic crowd when links are counted once, but moves to
+      <strong>Hulk's world</strong> with weights. His page mentions Hulk 32 times; the repeated links win.
+      <strong>Moon Knight</strong> moves from street level to <strong>Supernatural</strong>. His page mentions
+      Werewolf 10 times (he first appeared in <em>Werewolf by Night</em>) and his god Khonshu 56 times.
+      In both cases the weighted answer reads more like the comics.</p>
+
+    <div class="callout">
+      <strong>What surprised us.</strong> Half of all links cross between teams: 722 links sit inside a community
+      and 699 go between them. Marvel's teams are clear, but they're far from closed. Crossovers are the rule,
+      not the exception.
+    </div>
+
+    <h2>One limitation</h2>
+    <p>Louvain must put every character in exactly one team. Deadpool lands in "Supernatural" next to Doctor Strange
+      and Blade, which no fan would choose. Characters who belong to many groups are forced into one. Overlapping
+      methods (link communities) would handle them better.</p>
+  </main>
+
+  <footer>Code: <code>code/week4.py</code>. Data: the course's week 4 weighted Marvel network.</footer>
+  <script src="../assets/js/kit.js"></script>
+  <script src="../assets/data/graph.js"></script>
+  <script src="../assets/data/w4.js"></script>
+  <script src="../assets/js/w4.js"></script>
+  <script src="../assets/js/heroes.js"></script>
+</body>
+</html>

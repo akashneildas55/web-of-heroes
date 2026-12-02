@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Web of Heroes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site"><div class="inner">
+    <a class="brand" href="index.html">The Web of <span>Heroes</span></a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="posts/week1.html">Week 1</a>
+      <a href="posts/week2.html">Week 2</a>
+      <a href="posts/week3.html">Week 3</a>
+      <a href="posts/week4.html">Week 4</a>
+      <a href="posts/week5.html">Week 5</a>
+      <a href="posts/week6.html">Week 6</a>
+      <a href="posts/week7.html">Week 7</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <div class="cover">
+      <p class="kicker">Social Graphs &amp; Interactions · 02805 · DTU 2026</p>
+      <h1>The Web of Heroes!</h1>
+      <p class="byline">By Govind Nair &amp; Akash Neil Das</p>
+      <p class="lede">Seven weeks, one universe: 303 Marvel character pages on Wikipedia, their 1,784 links and
+        (from week 5) their words. Every post has one question, one figure, one surprise, and something to play with.</p>
+    </div>
+
+    <h2>The issues</h2>
+    <ul class="posts">
+      <li><a class="card" href="posts/week1.html" style="--c:#e63946">
+        <span class="wk">Week 1</span><span class="t">Who links to whom?</span>
+        <p>Spider-Man is linked to 106 times but only links out 9 times. Plus: a secret island of doomed heroes.</p></a></li>
+      <li><a class="card" href="posts/week2.html" style="--c:#2f9e44">
+        <span class="wk">Week 2</span><span class="t">Can we grow our own Marvel?</span>
+        <p>Grow a rich-get-richer network yourself. It nails the superstars and forgets the side characters.</p></a></li>
+      <li><a class="card" href="posts/week3.html" style="--c:#1e5fd6">
+        <span class="wk">Week 3</span><span class="t">Six degrees of Spider-Man</span>
+        <p>It's never six clicks; it's at most four. Then knock out the hubs and watch what happens.</p></a></li>
+      <li><a class="card" href="posts/week4.html" style="--c:#7b3fe4">
+        <span class="wk">Week 4</span><span class="t">Does Marvel split into teams?</span>
+        <p>An algorithm finds the X-Men, the cosmic crowd and the supernatural corner. Watch 77 heroes switch sides.</p></a></li>
+      <li><a class="card" href="posts/week5.html" style="--c:#f08c00">
+        <span class="wk">Week 5</span><span class="t">Does fame buy you more words?</span>
+        <p>Mostly. The exceptions show where the network files heroes under the wrong name.</p></a></li>
+      <li><a class="card" href="posts/week6.html" style="--c:#d4a106">
+        <span class="wk">Week 6</span><span class="t">Read alike, live apart</span>
+        <p>Pages that read like twins but sit far apart reveal teams and gods missing from the data.</p></a></li>
+      <li><a class="card" href="posts/week7.html" style="--c:#c2255c">
+        <span class="wk">Week 7</span><span class="t">Can text build the network?</span>
+        <p>Words rebuild 86% of the links, and fall into every name trap Marvel sets.</p></a></li>
+    </ul>
+
+    <h2>The data</h2>
+    <p>The course's frozen snapshot: one node per article in Wikipedia's "Marvel Comics superheroes" category, and an
+      arrow A&nbsp;→&nbsp;B when A's article links to B's. Week 4 adds link counts; week 5 adds the page texts. Source:
+      <a href="https://sunelehmann.com/socialgraphs2026-web/data/">course data page</a>.</p>
+    <p class="note">The flying heroes on each page are our own drawings, not Marvel artwork. Characters and names belong
+      to Marvel; this is a student project.</p>
+  </main>
+
+  <footer>Made by Govind Nair and Akash Neil Das for course 02805 at DTU. Code for every figure and widget is in the
+    <code>code/</code> and <code>assets/js/</code> folders of this site's repository.</footer>
+</body>
+</html>

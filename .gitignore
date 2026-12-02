@@ -1,0 +1,4 @@
+/data/
+__pycache__/
+*.pyc
+posts/week3_graph.js
