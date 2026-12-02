@@ -243,3 +243,18 @@ footer {
   padding: .5rem .85rem .4rem; box-shadow: 3px 3px 0 var(--ink);
 }
 @media (prefers-reduced-motion: reduce) { .hero-layer, .replay { display: none; } }
+
+/* ===== Print / PDF ===== */
+@media print {
+  .replay, .hero-layer { display: none !important; }
+  body { background-image: none; }
+  main { box-shadow: none; margin: 0 auto; }
+  figure, .widget, table, .callout, .stats { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .widget .list { max-height: none !important; overflow: visible !important; }
+  .print-link { display: block !important; }
+}
+.print-link {
+  display: none; font-size: .85rem; margin: 0 0 1rem; padding: .5rem .7rem;
+  border: 2px dashed var(--ink); background: #fffbea;
+}
